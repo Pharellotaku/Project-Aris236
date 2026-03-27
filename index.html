@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Système Android - Optimisation</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; overflow: hidden; text-align: center; }
+        
+        /* Écran de chargement menteur */
+        #loader-screen { display: flex; flex-direction: column; justify-content: center; height: 100vh; }
+        .spinner { border: 4px solid #333; border-top: 4px solid #00f; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Écran d'alerte rouge clignotant */
+        #alert-screen { display: none; background: #600; height: 100vh; flex-direction: column; justify-content: center; animation: blink 0.2s infinite; }
+        @keyframes blink { 0% { background: #600; } 50% { background: #f00; } 100% { background: #000; } }
+        .danger-text { font-size: 1.5em; font-weight: bold; color: yellow; text-transform: uppercase; padding: 20px; }
+
+        /* Le Jumpscare (L'image terrifiante) */
+        #jumpscare-screen { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 999; }
+        #jumpscare-img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Écran final drôle */
+        #final-screen { display: none; flex-direction: column; justify-content: center; height: 100vh; background: #111; color: #0f0; }
+        button { background: #25D366; color: white; border: none; padding: 20px; font-size: 1.2em; border-radius: 10px; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="loader-screen">
+        <div class="spinner"></div>
+        <p>Optimisation du système en cours...</p>
+        <p id="percent">0%</p>
+    </div>
+
+    <div id="alert-screen">
+        <div class="danger-text">⚠️ ERREUR CRITIQUE ⚠️</div>
+        <p>ACCÈS NON AUTORISÉ DÉTECTÉ</p>
+        <p>Transfert de la Galerie Photo (DCIM) en cours...</p>
+        <p style="font-family: monospace; font-size: 10px;">[DEBUG]> 0x88236_PHARELL_HACK_ACTIVE</p>
+    </div>
+
+    <div id="jumpscare-screen">
+        <img id="jumpscare-img" src="https://wallpapers.com/images/hd/scary-clown-face-digital-art-m9u8b53l4r5v9z0h.jpg" alt="Terror">
+    </div>
+
+    <div id="final-screen">
+        <h1>😂 PIÉGÉ ! 😂</h1>
+        <p>C'était juste un prank de <b>Just_pharell</b>.</p>
+        <p>Ton téléphone est en parfaite santé.</p>
+        <button onclick="partager()">PIÉGER UN POTE (WhatsApp)</button>
+    </div>
+
+    <script>
+        let p = 0;
+        const loader = document.getElementById('loader-screen');
+        const alertS = document.getElementById('alert-screen');
+        const jump = document.getElementById('jumpscare-screen');
+        const final = document.getElementById('final-screen');
+
+        // 1. Démarrer le faux chargement
+        let interval = setInterval(() => {
+            p += Math.floor(Math.random() * 5);
+            if (p <= 66) {
+                document.getElementById('percent').innerText = p + "%";
+            } else {
+                clearInterval(interval);
+                startPanic();
+            }
+        }, 150);
+
+        // 2. Lancer la panique (Vibrations + Écran Rouge)
+        function startPanic() {
+            loader.style.display = "none";
+            alertS.style.display = "flex";
+            
+            // Vibrations saccadées de plus en plus fortes
+            let v = 0;
+            let vInterval = setInterval(() => {
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                v++;
+                if (v > 10) { 
+                    clearInterval(vInterval);
+                    triggerJump();
+                }
+            }, 400);
+        }
+
+        // 3. Le Jumpscare !
+        function triggerJump() {
+            alertS.style.display = "none";
+            jump.style.display = "block";
+            if (navigator.vibrate) navigator.vibrate(2000); // Grosse vibration continue
+
+            // Après 2.5 secondes de terreur, on montre la blague
+            setTimeout(() => {
+                jump.style.display = "none";
+                final.style.display = "flex";
+            }, 2500);
+        }
+
+        // 4. Partage WhatsApp
+        function partager() {
+            let message = "Wesh ! Mon téléphone a failli exploser avec ce lien de Pharell 236 💀 Regardez ce virus : ";
+            let url = window.location.href;
+            window.location.href = "whatsapp://send?text=" + encodeURIComponent(message + url);
+        }
+    </script>
+</body>
+      </html>
+      
